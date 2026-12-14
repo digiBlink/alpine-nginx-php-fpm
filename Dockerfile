@@ -1,6 +1,12 @@
-FROM php:8.4.27-fpm-alpine3.24
+FROM php:8.4.28-fpm-alpine3.24
 
-RUN apk add -U --no-cache \
+# Upgrade packages inherited from the base image (notably libssl3/libcrypto3,
+# which a plain `apk add` would leave at the base tag's revision) before
+# installing ours, so nginx and OpenSSL both land on the current Alpine 3.24
+# security revisions. openssh is intentionally omitted: the server is never
+# exposed and nothing here needs the client.
+RUN apk upgrade --no-cache && \
+    apk add --no-cache \
         nginx \
         ca-certificates \
         bash \
@@ -9,7 +15,6 @@ RUN apk add -U --no-cache \
         tar \
         git \
         openssl \
-        openssh \
         libpng-dev \
         libjpeg-turbo-dev \
         freetype-dev \

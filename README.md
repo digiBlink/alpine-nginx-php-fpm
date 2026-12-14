@@ -5,10 +5,15 @@ Maintained by [digiBlink](https://digiblink.eu)
 Container with:
 
 * Alpine Linux 3.24 (with latest security updates)
-* nginx 1.30.4-r1
-* PHP-FPM 8.4.27 (all necessary extensions to be ready for Wordpress deployment)
+* nginx 1.30.7-r0
+* PHP-FPM 8.4.28 (all necessary extensions to be ready for Wordpress deployment)
 * WP-CLI 2.12.0
 * git, bash
+
+> Package versions above reflect the Alpine 3.24 security revisions current at
+> build time; each rebuild (`apk upgrade` + base image bump) pulls the latest
+> patched nginx and OpenSSL. `openssh` is not installed — the SSH server is
+> never exposed and nothing in the image needs the client.
 
 ## Usage
 
