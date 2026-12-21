@@ -1,4 +1,4 @@
-FROM php:8.4.28-fpm-alpine3.24
+FROM php:8.4.29-fpm-alpine3.25
 
 # Upgrade packages inherited from the base image (notably libssl3/libcrypto3,
 # which a plain `apk add` would leave at the base tag's revision) before
